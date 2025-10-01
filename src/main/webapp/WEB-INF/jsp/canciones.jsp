@@ -26,5 +26,10 @@
             </c:forEach>
         </tbody>
     </table>
+
+    <br>
+    <form action="/canciones/formulario/agregar" method="get">
+        <button type="submit">Agregar Canción</button>
+    </form>
 </body>
 </html>

@@ -3,18 +3,18 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8">
-<title>Detalle de la Canción</title>
+    <meta charset="UTF-8">
+    <title>Detalle de la Canción</title>
 </head>
 <body>
     <h1>Detalle de la Canción</h1>
-    
+
     <p><strong>Título:</strong> <c:out value="${cancion.titulo}" /></p>
     <p><strong>Artista:</strong> <c:out value="${cancion.artista}" /></p>
     <p><strong>Álbum:</strong> <c:out value="${cancion.album}" /></p>
     <p><strong>Género:</strong> <c:out value="${cancion.genero}" /></p>
     <p><strong>Idioma:</strong> <c:out value="${cancion.idioma}" /></p>
-    
+
     <br>
     <a href="/canciones">Volver a lista de canciones</a>
 </body>
