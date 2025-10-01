@@ -16,6 +16,9 @@
     <p><strong>Idioma:</strong> <c:out value="${cancion.idioma}" /></p>
 
     <br>
+    <form action="${pageContext.request.contextPath}/canciones/formulario/editar/${cancion.id}" method="get" style="display:inline;">
+    <button type="submit">Editar Canción</button>
+    </form>
     <a href="/canciones">Volver a lista de canciones</a>
 </body>
 </html>

@@ -45,6 +45,28 @@ public class ControladorCanciones {
         return "agregarCancion";
     }
 
+    @GetMapping("/formulario/editar/{idCancion}")
+public String formularioEditarCancion(@PathVariable("idCancion") Long id, Model model) {
+    Cancion cancion = servicioCanciones.obtenerCancionPorId(id);
+    if (cancion == null) {
+        return "redirect:/canciones";
+    }
+    model.addAttribute("cancion", cancion);
+    return "editarCancion";
+}
+
+@PostMapping("/procesa/editar/{idCancion}")
+public String procesarEditarCancion(@PathVariable("idCancion") Long id,
+                                    @Valid @ModelAttribute("cancion") Cancion cancion,
+                                    BindingResult result) {
+    if (result.hasErrors()) {
+        return "editarCancion";
+    }
+    cancion.setId(id);
+    servicioCanciones.actualizaCancion(cancion);
+    return "redirect:/canciones";
+}
+
     @PostMapping("/procesa/agregar")
     public String procesarAgregarCancion(@Valid @ModelAttribute("cancion") Cancion cancion, BindingResult result) {
         if (result.hasErrors()) {
