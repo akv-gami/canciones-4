@@ -54,6 +54,11 @@ public String formularioEditarCancion(@PathVariable("idCancion") Long id, Model 
     model.addAttribute("cancion", cancion);
     return "editarCancion";
 }
+@GetMapping("/eliminar/{idCancion}")
+public String procesarEliminarCancion(@PathVariable("idCancion") Long id) {
+    servicioCanciones.eliminaCancion(id);
+    return "redirect:/canciones";
+}
 
 @PostMapping("/procesa/editar/{idCancion}")
 public String procesarEditarCancion(@PathVariable("idCancion") Long id,

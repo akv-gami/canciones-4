@@ -16,6 +16,9 @@
     <p><strong>Idioma:</strong> <c:out value="${cancion.idioma}" /></p>
 
     <br>
+    <form action="${pageContext.request.contextPath}/canciones/eliminar/${cancion.id}" method="get" style="display:inline;">
+    <button type="submit" onclick="return confirm('¿Seguro que deseas eliminar esta canción?');">Eliminar Canción</button>
+    </form>
     <form action="${pageContext.request.contextPath}/canciones/formulario/editar/${cancion.id}" method="get" style="display:inline;">
     <button type="submit">Editar Canción</button>
     </form>
